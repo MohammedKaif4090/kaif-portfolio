@@ -55,6 +55,10 @@ const cardVariants = {
   visible: {
     opacity: 1,
     y: 0,
+    transition: {
+      duration: 0.7,
+      ease: "easeOut",
+    },
   },
 };
 
@@ -62,14 +66,14 @@ function About() {
   return (
     <section
       id="about"
-      className="relative min-h-screen px-6 md:px-16 py-28 bg-[#080808] overflow-hidden"
+      className="relative min-h-screen overflow-hidden bg-[#080808] px-5 py-16 sm:px-8 sm:py-20 md:px-12 md:py-24 lg:px-16 lg:py-28"
     >
-      {/* Background glow */}
-      <div className="absolute top-20 left-0 w-72 h-72 bg-purple-600/10 blur-[120px] rounded-full pointer-events-none" />
+      {/* Background glows */}
+      <div className="pointer-events-none absolute left-0 top-20 h-56 w-56 rounded-full bg-purple-600/10 blur-[100px] sm:h-72 sm:w-72 sm:blur-[120px]" />
 
-      <div className="absolute bottom-0 right-0 w-72 h-72 bg-indigo-600/10 blur-[120px] rounded-full pointer-events-none" />
+      <div className="pointer-events-none absolute bottom-0 right-0 h-56 w-56 rounded-full bg-indigo-600/10 blur-[100px] sm:h-72 sm:w-72 sm:blur-[120px]" />
 
-      <div className="relative max-w-7xl mx-auto">
+      <div className="relative mx-auto max-w-7xl">
 
         {/* Section heading */}
         <motion.div
@@ -78,45 +82,47 @@ function About() {
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
         >
-          <p className="text-purple-400 uppercase tracking-[0.3em] text-sm mb-4">
+          <p className="mb-3 text-xs uppercase tracking-[0.25em] text-purple-400 sm:mb-4 sm:text-sm sm:tracking-[0.3em]">
             Get to know me
           </p>
 
-          <h2 className="text-4xl md:text-6xl font-bold text-white">
+          <h2 className="text-3xl font-bold leading-tight text-white min-[420px]:text-4xl sm:text-5xl md:text-6xl">
             About <span className="text-purple-500">Me.</span>
           </h2>
         </motion.div>
 
         {/* About content */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-12 items-center">
+        <div className="mt-10 grid grid-cols-1 items-center gap-10 sm:mt-12 sm:gap-12 lg:grid-cols-2 lg:gap-12">
 
+          {/* Left side content */}
           <motion.div
             initial={{ opacity: 0, x: -40 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
+            className="min-w-0"
           >
-            <h3 className="text-2xl md:text-3xl font-semibold text-white mb-6">
+            <h3 className="mb-5 text-xl font-semibold leading-snug text-white sm:mb-6 sm:text-2xl md:text-3xl">
               Turning creative ideas into{" "}
               <span className="text-purple-400">
                 digital experiences.
               </span>
             </h3>
 
-            <p className="text-gray-400 text-lg leading-8">
+            <p className="text-sm leading-7 text-gray-400 sm:text-base sm:leading-8 md:text-lg">
               I'm Kaif Guchiya, an aspiring Web Developer and
               UI/UX Designer passionate about creating modern,
               responsive and user-friendly digital experiences.
             </p>
 
-            <p className="text-gray-500 text-lg leading-8 mt-5">
+            <p className="mt-4 text-sm leading-7 text-gray-500 sm:mt-5 sm:text-base sm:leading-8 md:text-lg">
               I work with frontend technologies like HTML, CSS,
               JavaScript and React.js. I also have knowledge of
               backend technologies including Node.js, Express.js
               and MongoDB.
             </p>
 
-            <p className="text-gray-500 text-lg leading-8 mt-5">
+            <p className="mt-4 text-sm leading-7 text-gray-500 sm:mt-5 sm:text-base sm:leading-8 md:text-lg">
               Alongside development, I enjoy designing interfaces
               using Figma and have basic knowledge of Adobe
               Photoshop. I'm continuously learning and improving
@@ -124,16 +130,16 @@ function About() {
             </p>
 
             {/* Design and development tags */}
-            <div className="flex flex-wrap gap-3 mt-8">
-              <span className="px-4 py-2 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-300 text-sm">
+            <div className="mt-6 flex flex-wrap gap-2 sm:mt-8 sm:gap-3">
+              <span className="rounded-full border border-purple-500/30 bg-purple-500/10 px-3 py-2 text-xs text-purple-300 sm:px-4 sm:text-sm">
                 Web Development
               </span>
 
-              <span className="px-4 py-2 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-300 text-sm">
+              <span className="rounded-full border border-purple-500/30 bg-purple-500/10 px-3 py-2 text-xs text-purple-300 sm:px-4 sm:text-sm">
                 UI/UX Design
               </span>
 
-              <span className="px-4 py-2 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-300 text-sm">
+              <span className="rounded-full border border-purple-500/30 bg-purple-500/10 px-3 py-2 text-xs text-purple-300 sm:px-4 sm:text-sm">
                 Creative Thinking
               </span>
             </div>
@@ -145,60 +151,67 @@ function About() {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="relative flex justify-center items-center min-h-[350px]"
+            className="relative flex min-h-[280px] items-center justify-center sm:min-h-[350px]"
           >
-            <div className="absolute w-64 h-64 bg-purple-600/20 blur-[100px] rounded-full" />
+            <div className="absolute h-48 w-48 rounded-full bg-purple-600/20 blur-[80px] sm:h-64 sm:w-64 sm:blur-[100px]" />
 
-            <div className="relative w-full max-w-md p-8 rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-xl">
+            <div className="relative w-full max-w-md rounded-2xl border border-white/10 bg-white/[0.03] p-5 backdrop-blur-xl sm:rounded-3xl sm:p-7 md:p-8">
 
-              <div className="flex items-center gap-3 mb-8">
-                <div className="w-3 h-3 rounded-full bg-purple-500 animate-pulse" />
-                <p className="text-gray-400 text-sm tracking-widest uppercase">
+              {/* Card heading */}
+              <div className="mb-6 flex items-center gap-3 sm:mb-8">
+                <div className="h-2.5 w-2.5 rounded-full bg-purple-500 animate-pulse sm:h-3 sm:w-3" />
+
+                <p className="text-xs uppercase tracking-widest text-gray-400 sm:text-sm">
                   My Creative Space
                 </p>
               </div>
 
-              <div className="grid grid-cols-2 gap-5">
+              {/* Creative cards */}
+              <div className="grid grid-cols-2 gap-3 sm:gap-5">
 
-                <div className="p-6 rounded-2xl bg-purple-500/10 border border-purple-500/20">
-                  <Code2 className="text-purple-400 mb-4" size={30} />
-                  <h4 className="text-white font-semibold">
+                <div className="rounded-xl border border-purple-500/20 bg-purple-500/10 p-3 sm:rounded-2xl sm:p-6">
+                  <Code2 className="mb-3 text-purple-400 sm:mb-4" size={26} />
+
+                  <h4 className="text-sm font-semibold text-white sm:text-base">
                     Development
                   </h4>
-                  <p className="text-gray-500 text-sm mt-2">
+
+                  <p className="mt-1.5 text-xs leading-5 text-gray-500 sm:mt-2 sm:text-sm">
                     Building websites
                   </p>
                 </div>
 
-                <div className="p-6 rounded-2xl bg-indigo-500/10 border border-indigo-500/20">
-                 <Palette className="text-indigo-400 mb-4" size={30} />
-                  <h4 className="text-white font-semibold">
+                <div className="rounded-xl border border-indigo-500/20 bg-indigo-500/10 p-3 sm:rounded-2xl sm:p-6">
+                  <Palette className="mb-3 text-indigo-400 sm:mb-4" size={26} />
+
+                  <h4 className="text-sm font-semibold text-white sm:text-base">
                     UI/UX Design
                   </h4>
-                  <p className="text-gray-500 text-sm mt-2">
+
+                  <p className="mt-1.5 text-xs leading-5 text-gray-500 sm:mt-2 sm:text-sm">
                     Designing interfaces
                   </p>
                 </div>
 
-                <div className="col-span-2 p-6 rounded-2xl bg-white/[0.03] border border-white/10">
-                  <div className="flex items-center justify-between">
+                <div className="col-span-2 rounded-xl border border-white/10 bg-white/[0.03] p-4 sm:rounded-2xl sm:p-6">
+                  <div className="flex items-center justify-between gap-3">
                     <div>
-                      <h4 className="text-white font-semibold">
+                      <h4 className="text-sm font-semibold text-white sm:text-base">
                         Always Learning
                       </h4>
-                      <p className="text-gray-500 text-sm mt-2">
+
+                      <p className="mt-1.5 text-xs text-gray-500 sm:mt-2 sm:text-sm">
                         Growing with every project.
                       </p>
                     </div>
 
-                    <Palette className="text-purple-400" size={32} />
+                    <Palette className="shrink-0 text-purple-400" size={27} />
                   </div>
                 </div>
 
               </div>
             </div>
           </motion.div>
-
         </div>
 
         {/* Skills heading */}
@@ -207,14 +220,17 @@ function About() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="mt-28 mb-10"
+          className="mb-8 mt-20 sm:mb-10 sm:mt-28"
         >
-          <p className="text-purple-400 uppercase tracking-[0.3em] text-sm mb-4">
+          <p className="mb-3 text-xs uppercase tracking-[0.25em] text-purple-400 sm:mb-4 sm:text-sm sm:tracking-[0.3em]">
             What I can do
           </p>
 
-          <h3 className="text-3xl md:text-4xl font-bold text-white">
-            My Skills & <span className="text-purple-500">Expertise.</span>
+          <h3 className="text-2xl font-bold leading-tight text-white min-[420px]:text-3xl sm:text-4xl">
+            My Skills &{" "}
+            <span className="text-purple-500">
+              Expertise.
+            </span>
           </h3>
         </motion.div>
 
@@ -224,7 +240,7 @@ function About() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.15 }}
-          className="grid grid-cols-1 md:grid-cols-2 gap-6"
+          className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2"
         >
           {skills.map((skill) => {
             const Icon = skill.icon;
@@ -235,25 +251,29 @@ function About() {
                 variants={cardVariants}
                 whileHover={{ y: -8 }}
                 transition={{ duration: 0.3 }}
-                className="group p-8 rounded-2xl border border-white/10 bg-white/[0.03] hover:border-purple-500/50 hover:bg-purple-500/[0.04] transition-colors duration-300"
+                className="group min-w-0 rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-colors duration-300 hover:border-purple-500/50 hover:bg-purple-500/[0.04] sm:p-7 md:p-8"
               >
-                <div className="w-14 h-14 rounded-xl bg-purple-500/10 flex items-center justify-center mb-6 group-hover:bg-purple-500/20 transition-colors">
-                  <Icon size={28} className="text-purple-400" />
+                {/* Icon */}
+                <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-purple-500/10 transition-colors group-hover:bg-purple-500/20 sm:mb-6 sm:h-14 sm:w-14">
+                  <Icon size={25} className="text-purple-400 sm:h-7 sm:w-7" />
                 </div>
 
-                <h4 className="text-xl font-semibold text-white mb-3">
+                {/* Title */}
+                <h4 className="mb-2 text-lg font-semibold text-white sm:mb-3 sm:text-xl">
                   {skill.title}
                 </h4>
 
-                <p className="text-gray-400 leading-7">
+                {/* Description */}
+                <p className="text-sm leading-6 text-gray-400 sm:text-base sm:leading-7">
                   {skill.description}
                 </p>
 
-                <div className="flex flex-wrap gap-2 mt-6">
+                {/* Technologies */}
+                <div className="mt-5 flex flex-wrap gap-2 sm:mt-6">
                   {skill.tools.map((tool) => (
                     <span
                       key={tool}
-                      className="text-xs px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-gray-300"
+                      className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1.5 text-[10px] text-gray-300 sm:px-3 sm:py-2 sm:text-xs"
                     >
                       {tool}
                     </span>

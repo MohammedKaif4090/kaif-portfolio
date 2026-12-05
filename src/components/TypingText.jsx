@@ -48,9 +48,9 @@ function TypingText() {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8 }}
-      className="text-2xl md:text-4xl
-      text-gray-400 font-medium mt:-1 sm:mt-6
-      min-h-[30px] sm:min-h-[48px]"
+      className="text-4xl md:text-4xl
+      text-gray-400 font-medium mt-1.5 sm:mt-6
+      min-h-[40px] sm:min-h-[48px]"
     >
       {text}
       <span className="text-purple-500 animate-pulse">

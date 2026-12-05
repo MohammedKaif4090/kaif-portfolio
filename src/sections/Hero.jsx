@@ -53,7 +53,7 @@ function Hero() {
           repeat: Infinity,
           ease: "easeInOut",
         }}
-        className="absolute -top-32 -right-32 h-[300px] w-[300px] sm:h-[500px] sm:w-[500px] rounded-full bg-purple-600 blur-[100px] sm:blur-[130px] pointer-events-none"
+        className="pointer-events-none absolute -right-32 -top-32 h-[300px] w-[300px] rounded-full bg-purple-600 blur-[100px] sm:h-[500px] sm:w-[500px] sm:blur-[130px]"
       />
 
       <motion.div
@@ -66,12 +66,12 @@ function Hero() {
           repeat: Infinity,
           ease: "easeInOut",
         }}
-        className="absolute -bottom-40 -left-32 h-[280px] w-[280px] sm:h-[450px] sm:w-[450px] rounded-full bg-indigo-600/20 blur-[100px] sm:blur-[120px] pointer-events-none"
+        className="pointer-events-none absolute -bottom-40 -left-32 h-[280px] w-[280px] rounded-full bg-indigo-600/20 blur-[100px] sm:h-[450px] sm:w-[450px] sm:blur-[120px]"
       />
 
       {/* Background grid */}
       <div
-        className="absolute inset-0 opacity-[0.05] pointer-events-none"
+        className="pointer-events-none absolute inset-0 opacity-[0.05]"
         style={{
           backgroundImage:
             "linear-gradient(rgba(255,255,255,0.15) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.15) 1px, transparent 1px)",
@@ -81,9 +81,9 @@ function Hero() {
       />
 
       {/* Main layout */}
-      <div className="relative z-10 mx-auto flex min-h-screen max-w-[1450px] flex-col justify-center gap-3 pt-14 pb-18 sm:gap-6 sm:pt-20 lg:flex-row lg:items-center lg:gap-6 lg:pt-24 lg:pb-20">
+      <div className="relative z-10 mx-auto flex min-h-screen max-w-[1450px] flex-col justify-center gap-3 pt-14 pb-20 sm:gap-6 sm:pt-20 lg:flex-row lg:items-center lg:gap-6 lg:pt-24 lg:pb-20">
 
-        {/* MOBILE / TABLET: Workspace on top */}
+        {/* DEVELOPER WORKSPACE */}
         <motion.div
           initial={{ opacity: 0, y: -30, scale: 0.85 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -94,7 +94,6 @@ function Hero() {
           }}
           className="relative order-1 flex w-full items-center justify-center lg:order-2 lg:w-[48%] xl:w-[50%]"
         >
-          {/* Workspace animation container */}
           <motion.div
             animate={{ y: [0, -10, 0] }}
             transition={{
@@ -102,7 +101,7 @@ function Hero() {
               repeat: Infinity,
               ease: "easeInOut",
             }}
-            className="relative flex h-[190px] w-full max-w-[300px] items-center justify-center min-[420px]:h-[220px] min-[420px]:max-w-[340px] sm:h-[300px] sm:max-w-[440px] md:h-[350px] md:max-w-[500px] lg:h-[480px] lg:max-w-[560px]"
+            className="relative flex h-[240px] w-full max-w-[340px] items-center justify-center min-[420px]:h-[280px] min-[420px]:max-w-[380px] sm:h-[360px] sm:max-w-[480px] md:h-[420px] md:max-w-[540px] lg:h-[480px] lg:max-w-[620px]"
           >
             {/* Orbit ring 1 */}
             <motion.div
@@ -112,7 +111,7 @@ function Hero() {
                 repeat: Infinity,
                 ease: "linear",
               }}
-              className="absolute inset-[5%] rounded-full border border-purple-400/20"
+              className="absolute inset-0 rounded-full border border-purple-400/20"
             />
 
             {/* Orbit ring 2 */}
@@ -123,17 +122,17 @@ function Hero() {
                 repeat: Infinity,
                 ease: "linear",
               }}
-              className="absolute inset-[15%] rounded-full border border-dashed border-purple-400/20"
+              className="absolute inset-[5%] rounded-full border border-dashed border-purple-400/20"
             />
 
             {/* Center glow */}
-            <div className="absolute inset-[20%] rounded-full bg-purple-600/15 blur-[65px] sm:blur-[80px]" />
+            <div className="absolute inset-[20%] rounded-full bg-purple-600/15 blur-[15px] sm:blur-[80px]" />
 
             {/* Developer workspace */}
             <div className="relative z-10 flex h-full w-full items-center justify-center">
-              <div className="origin-center scale-[0.36] min-[420px]:scale-[0.42] sm:scale-[0.58] md:scale-[0.68] lg:scale-[0.85] xl:scale-100">
+            <div className="origin-center scale-[0.65] min-[420px]:scale-[0.75] sm:scale-[0.85] md:scale-[0.90] lg:scale-[0.85] xl:scale-100">
                 <DeveloperWorkspace />
-              </div>
+                </div>
             </div>
           </motion.div>
         </motion.div>
@@ -148,11 +147,11 @@ function Hero() {
           {/* Availability */}
           <motion.div
             variants={itemVariants}
-            className="mb-2 sm:mb-7 flex items-center gap-2 sm:gap-3"
+            className="mb-2 flex items-center gap-2 sm:mb-7 sm:gap-3"
           >
-            <span className="relative flex h-2 w-2 sm:h-3 sm:w-3 shrink-0">
+            <span className="relative flex h-2 w-2 shrink-0 sm:h-3 sm:w-3">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
-              <span className="relative h-2 w-2 sm:h-3 sm:w-3 rounded-full bg-green-400" />
+              <span className="relative h-2 w-2 rounded-full bg-green-400 sm:h-3 sm:w-3" />
             </span>
 
             <p className="text-[5px] uppercase tracking-[2px] text-gray-400 sm:text-sm sm:tracking-[3px]">
@@ -162,7 +161,7 @@ function Hero() {
 
           {/* Heading */}
           <motion.div variants={itemVariants}>
-            <h1 className="text-[20px] min-[420px]:text-5xl sm:text-6xl md:text-7xl xl:text-8xl font-bold leading-[1.12] tracking-tight">
+            <h1 className="text-[20px] font-bold leading-[1.12] tracking-tight min-[420px]:text-5xl sm:text-6xl md:text-7xl xl:text-8xl">
               Hi, I'm
               <br />
 
@@ -189,7 +188,7 @@ function Hero() {
           {/* Typing text */}
           <motion.div
             variants={itemVariants}
-            className="mt-1 sm:mt-3 text-base sm:text-xl md:text-2xl"
+            className="mt-1 text-base sm:mt-3 sm:text-xl md:text-2xl"
           >
             <TypingText />
           </motion.div>
@@ -197,53 +196,55 @@ function Hero() {
           {/* Description */}
           <motion.p
             variants={itemVariants}
-            className="mt-1 sm:mt-4 max-w-xl text-xs leading-[1.5] text-gray-400 sm:text-base sm:leading-8 md:text-lg"
+            className="mt-2 max-w-xl text-sm leading-[1.5] text-gray-400 sm:mt-4 sm:text-base sm:leading-8 md:text-lg"
           >
             I build modern, responsive and interactive web
             applications using React.js, Node.js and MongoDB.
             Turning ideas into digital experiences.
           </motion.p>
 
-          {/* Buttons */}
-          <motion.div
-            variants={itemVariants}
-            className="mt-2.5 sm:mt-4 sm:mt-8 flex flex-wrap items-center gap-2 sm:gap-5"
-          >
-            <motion.a
-              href="#projects"
-              whileHover={{
-                scale: 1.05,
-                boxShadow: "0px 0px 30px rgba(124,58,237,0.5)",
-              }}
-              whileTap={{ scale: 0.95 }}
-              className="group flex items-center gap-1.5 rounded-full bg-purple-600 px-3 py-2 text-[10px] transition-colors hover:bg-purple-500 min-[420px]:px-4 min-[420px]:py-2.5 min-[420px]:text-xs sm:gap-3 sm:px-7 sm:py-4 sm:text-base"
-            >
-              View My Work
+  {/* Buttons */}
+         
+        <motion.div
+        variants={itemVariants}
+        className="mt-6 flex flex-wrap items-center gap-3 sm:mt-8 sm:gap-5"
+        >
+        <motion.a
+            href="#projects"
+            whileHover={{
+            scale: 1.05,
+            boxShadow: "0px 0px 30px rgba(124,58,237,0.5)",
+            }}
+            whileTap={{ scale: 0.95 }}
+            className="group flex items-center gap-2 rounded-full bg-purple-600 px-5 py-3 text-sm font-medium transition-colors hover:bg-purple-500 sm:gap-3 sm:px-8 sm:py-4 sm:text-base"
+        >
+            View My Work
 
-              <ArrowUpRight
-                size={14}
-                className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 sm:h-5 sm:w-5"
-              />
-            </motion.a>
+            <ArrowUpRight
+            size={18}
+            className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 sm:h-5 sm:w-5"
+            />
+        </motion.a>
 
-            <motion.a
-              href="#contact"
-              whileHover={{
-                scale: 1.05,
-                borderColor: "rgba(168,85,247,0.8)",
-              }}
-              whileTap={{ scale: 0.95 }}
-              className="flex items-center gap-1.5 rounded-full border border-white/20 px-3 py-2 text-[10px] text-white transition-colors hover:text-purple-300 min-[420px]:px-4 min-[420px]:py-2.5 min-[420px]:text-xs sm:gap-3 sm:px-7 sm:py-4 sm:text-base"
-            >
-              <Sparkles size={13} className="sm:h-[17px] sm:w-[17px]" />
-              Contact Me
-            </motion.a>
-          </motion.div>
+        <motion.a
+            href="#contact"
+            whileHover={{
+            scale: 1.05,
+            borderColor: "rgba(168,85,247,0.8)",
+            }}
+            whileTap={{ scale: 0.95 }}
+            className="flex items-center gap-2 rounded-full border border-white/20 px-5 py-3 text-sm font-medium text-white transition-colors hover:text-purple-300 sm:gap-3 sm:px-8 sm:py-4 sm:text-base"
+        >
+            <Sparkles size={17} className="sm:h-[19px] sm:w-[19px]" />
+            Contact Me
+        </motion.a>
+        </motion.div>
+
 
           {/* Creative label */}
           <motion.p
             variants={itemVariants}
-            className="mt-2.5 sm:mt-5 text-[9px] uppercase tracking-[2px] text-gray-600 sm:mt-10 sm:text-xs sm:tracking-[3px]"
+            className="mt-2.5 text-center text-[9px] uppercase tracking-[2px] text-gray-600 sm:mt-10 sm:text-xs sm:tracking-[3px]"
           >
             Design · Develop · Create
           </motion.p>

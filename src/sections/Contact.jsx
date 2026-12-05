@@ -54,12 +54,12 @@ function Contact() {
   return (
     <section
       id="contact"
-      className="relative min-h-screen bg-[#080808] px-6 md:px-16 py-28 overflow-hidden"
+      className="relative min-h-screen overflow-hidden bg-[#080808] px-5 py-16 sm:px-8 sm:py-20 md:px-12 md:py-24 lg:px-16 lg:py-28"
     >
       {/* Background glow */}
-      <div className="absolute top-20 left-0 w-72 h-72 bg-purple-600/10 blur-[120px] rounded-full pointer-events-none" />
+      <div className="pointer-events-none absolute left-0 top-20 h-56 w-56 rounded-full bg-purple-600/10 blur-[100px] sm:h-72 sm:w-72 sm:blur-[120px]" />
 
-      <div className="relative max-w-7xl mx-auto">
+      <div className="relative mx-auto max-w-7xl">
 
         {/* Heading */}
         <motion.div
@@ -68,22 +68,27 @@ function Contact() {
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
         >
-          <p className="text-purple-400 uppercase tracking-[0.3em] text-sm mb-4">
+          <p className="mb-3 text-xs uppercase tracking-[0.25em] text-purple-400 sm:mb-4 sm:text-sm sm:tracking-[0.3em]">
             Get In Touch
           </p>
 
-          <h2 className="text-4xl md:text-6xl font-bold text-white">
-            Let's Work <span className="text-purple-500">Together.</span>
+          <h2 className="text-3xl font-bold leading-tight text-white min-[420px]:text-4xl sm:text-5xl md:text-6xl">
+            Let's Work
+            <br className="sm:hidden" />
+            {" "}
+            <span className="text-purple-500">
+              Together.
+            </span>
           </h2>
 
-          <p className="text-gray-400 max-w-2xl mt-6 text-lg leading-8">
+          <p className="mt-4 max-w-2xl text-sm leading-7 text-gray-400 sm:mt-6 sm:text-base sm:leading-8 md:text-lg">
             Have a project idea, a design opportunity or just want
             to connect? I'd love to hear from you.
           </p>
         </motion.div>
 
         {/* Contact layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-16">
+        <div className="mt-10 grid grid-cols-1 gap-10 sm:mt-14 sm:gap-12 lg:mt-16 lg:grid-cols-2 lg:gap-12">
 
           {/* Left side */}
           <motion.div
@@ -91,30 +96,32 @@ function Contact() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
+            className="min-w-0"
           >
-            <h3 className="text-2xl font-semibold text-white mb-8">
+            <h3 className="mb-6 text-xl font-semibold text-white sm:mb-8 sm:text-2xl">
               Let's start a conversation.
             </h3>
 
-            <div className="space-y-6">
+            {/* Contact details */}
+            <div className="space-y-4 sm:space-y-6">
               {contactDetails.map((detail) => {
                 const Icon = detail.icon;
 
                 return (
                   <div
                     key={detail.title}
-                    className="flex items-center gap-5 p-5 rounded-2xl border border-white/10 bg-white/[0.03]"
+                    className="flex min-w-0 items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:gap-5 sm:p-5"
                   >
-                    <div className="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center">
-                      <Icon className="text-purple-400" size={24} />
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-purple-500/10 sm:h-12 sm:w-12">
+                      <Icon className="text-purple-400" size={22} />
                     </div>
 
-                    <div>
-                      <p className="text-gray-500 text-sm">
+                    <div className="min-w-0">
+                      <p className="text-xs text-gray-500 sm:text-sm">
                         {detail.title}
                       </p>
 
-                      <p className="text-white mt-1">
+                      <p className="mt-1 break-all text-sm text-white sm:text-base">
                         {detail.value}
                       </p>
                     </div>
@@ -124,20 +131,20 @@ function Contact() {
             </div>
 
             {/* Social links */}
-            <div className="mt-12">
-              <p className="text-gray-400 mb-5">
+            <div className="mt-8 sm:mt-12">
+              <p className="mb-4 text-sm text-gray-400 sm:mb-5 sm:text-base">
                 Find me on social media
               </p>
 
-              <div className="flex gap-4">
+              <div className="flex gap-3 sm:gap-4">
                 <a
                   href="https://github.com/MohammedKaif4090"
                   target="_blank"
                   rel="noreferrer"
                   aria-label="GitHub"
-                  className="w-12 h-12 rounded-xl border border-white/10 bg-white/[0.03] flex items-center justify-center text-gray-400 hover:text-purple-400 hover:border-purple-500/50 transition-all"
+                  className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-gray-400 transition-all hover:border-purple-500/50 hover:text-purple-400 sm:h-12 sm:w-12"
                 >
-                  <Github size={22} />
+                  <Github size={21} />
                 </a>
 
                 <a
@@ -145,9 +152,9 @@ function Contact() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label="LinkedIn"
-                  className="w-12 h-12 rounded-xl border border-white/10 bg-white/[0.03] flex items-center justify-center text-gray-400 hover:text-purple-400 hover:border-purple-500/50 transition-all"
+                  className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-gray-400 transition-all hover:border-purple-500/50 hover:text-purple-400 sm:h-12 sm:w-12"
                 >
-                  <Linkedin size={22} />
+                  <Linkedin size={21} />
                 </a>
               </div>
             </div>
@@ -160,65 +167,81 @@ function Contact() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="p-7 md:p-9 rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-xl"
+            className="min-w-0 rounded-2xl border border-white/10 bg-white/[0.03] p-5 backdrop-blur-xl sm:rounded-3xl sm:p-7 md:p-9"
           >
-            <h3 className="text-2xl font-semibold text-white mb-8">
+            <h3 className="mb-6 text-xl font-semibold text-white sm:mb-8 sm:text-2xl">
               Send Me a Message
             </h3>
 
-            <div className="space-y-6">
+            <div className="space-y-5 sm:space-y-6">
 
+              {/* Name */}
               <div>
-                <label className="block text-gray-400 text-sm mb-2">
+                <label
+                  htmlFor="contact-name"
+                  className="mb-2 block text-sm text-gray-400"
+                >
                   Your Name
                 </label>
 
                 <input
+                  id="contact-name"
                   type="text"
                   name="name"
                   required
                   value={formData.name}
                   onChange={handleChange}
                   placeholder="Enter your name"
-                  className="w-full p-4 rounded-xl bg-white/[0.04] border border-white/10 text-white placeholder-gray-600 outline-none focus:border-purple-500 transition-colors"
+                  className="w-full rounded-xl border border-white/10 bg-white/[0.04] p-3.5 text-sm text-white outline-none transition-colors placeholder:text-gray-600 focus:border-purple-500 sm:p-4 sm:text-base"
                 />
               </div>
 
+              {/* Email */}
               <div>
-                <label className="block text-gray-400 text-sm mb-2">
+                <label
+                  htmlFor="contact-email"
+                  className="mb-2 block text-sm text-gray-400"
+                >
                   Your Email
                 </label>
 
                 <input
+                  id="contact-email"
                   type="email"
                   name="email"
                   required
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="Enter your email"
-                  className="w-full p-4 rounded-xl bg-white/[0.04] border border-white/10 text-white placeholder-gray-600 outline-none focus:border-purple-500 transition-colors"
+                  className="w-full rounded-xl border border-white/10 bg-white/[0.04] p-3.5 text-sm text-white outline-none transition-colors placeholder:text-gray-600 focus:border-purple-500 sm:p-4 sm:text-base"
                 />
               </div>
 
+              {/* Message */}
               <div>
-                <label className="block text-gray-400 text-sm mb-2">
+                <label
+                  htmlFor="contact-message"
+                  className="mb-2 block text-sm text-gray-400"
+                >
                   Your Message
                 </label>
 
                 <textarea
+                  id="contact-message"
                   name="message"
                   required
-                  rows="5"
+                  rows={5}
                   value={formData.message}
                   onChange={handleChange}
                   placeholder="Tell me about your project..."
-                  className="w-full p-4 rounded-xl bg-white/[0.04] border border-white/10 text-white placeholder-gray-600 outline-none focus:border-purple-500 transition-colors resize-none"
+                  className="w-full resize-none rounded-xl border border-white/10 bg-white/[0.04] p-3.5 text-sm text-white outline-none transition-colors placeholder:text-gray-600 focus:border-purple-500 sm:p-4 sm:text-base"
                 />
               </div>
 
+              {/* Submit button */}
               <button
                 type="submit"
-                className="w-full flex items-center justify-center gap-3 p-4 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold transition-all duration-300 hover:shadow-[0_0_25px_rgba(147,51,234,0.35)]"
+                className="flex w-full items-center justify-center gap-3 rounded-xl bg-purple-600 p-3.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-purple-500 hover:shadow-[0_0_25px_rgba(147,51,234,0.35)] sm:p-4 sm:text-base"
               >
                 Send Message
                 <Send size={18} />
@@ -229,14 +252,14 @@ function Contact() {
         </div>
 
         {/* Footer */}
-        <div className="border-t border-white/10 mt-24 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-gray-500 text-sm">
+        <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-7 sm:mt-20 sm:pt-8 md:flex-row">
+          <p className="text-center text-xs text-gray-500 sm:text-sm">
             © {new Date().getFullYear()} Kaif Guchiya. All rights reserved.
           </p>
 
           <a
             href="#home"
-            className="flex items-center gap-2 text-gray-400 hover:text-purple-400 transition-colors"
+            className="flex items-center gap-2 text-sm text-gray-400 transition-colors hover:text-purple-400"
           >
             Back to top
             <ArrowUpRight size={16} />
