@@ -130,9 +130,9 @@ function Hero() {
 
             {/* Developer workspace */}
             <div className="relative z-10 flex h-full w-full items-center justify-center">
-            <div className="origin-center scale-[0.65] min-[420px]:scale-[0.75] sm:scale-[0.85] md:scale-[0.90] lg:scale-[0.85] xl:scale-100">
+              <div className="origin-center scale-[0.65] min-[420px]:scale-[0.75] sm:scale-[0.85] md:scale-[0.90] lg:scale-[0.85] xl:scale-100">
                 <DeveloperWorkspace />
-                </div>
+              </div>
             </div>
           </motion.div>
         </motion.div>
@@ -147,21 +147,21 @@ function Hero() {
           {/* Availability */}
           <motion.div
             variants={itemVariants}
-            className="mb-2 flex items-center gap-2 sm:mb-7 sm:gap-3"
+            className="mb-3 flex items-center gap-2 sm:mb-5 lg:mb-6"
           >
-            <span className="relative flex h-2 w-2 shrink-0 sm:h-3 sm:w-3">
+            <span className="relative flex h-2.5 w-2.5 shrink-0 sm:h-3 sm:w-3">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
-              <span className="relative h-2 w-2 rounded-full bg-green-400 sm:h-3 sm:w-3" />
+              <span className="relative h-full w-full rounded-full bg-green-400" />
             </span>
 
-            <p className="text-[5px] uppercase tracking-[2px] text-gray-400 sm:text-sm sm:tracking-[3px]">
+            <p className="text-[10px] font-medium uppercase tracking-[1.5px] text-gray-400 min-[420px]:text-xs sm:text-sm sm:tracking-[2.5px]">
               Available for opportunities
             </p>
           </motion.div>
 
           {/* Heading */}
           <motion.div variants={itemVariants}>
-            <h1 className="text-[20px] font-bold leading-[1.12] tracking-tight min-[420px]:text-5xl sm:text-6xl md:text-7xl xl:text-8xl">
+            <h1 className="text-[34px] font-bold leading-[1.08] tracking-[-1.5px] min-[420px]:text-5xl sm:text-6xl md:text-7xl lg:text-[64px] xl:text-[76px] 2xl:text-[88px]">
               Hi, I'm
               <br />
 
@@ -188,7 +188,7 @@ function Hero() {
           {/* Typing text */}
           <motion.div
             variants={itemVariants}
-            className="mt-1 text-base sm:mt-3 sm:text-xl md:text-2xl"
+            className="mt-2 text-base font-medium min-[420px]:text-lg sm:mt-3 sm:text-xl md:text-2xl lg:text-[23px] xl:text-2xl"
           >
             <TypingText />
           </motion.div>
@@ -196,55 +196,53 @@ function Hero() {
           {/* Description */}
           <motion.p
             variants={itemVariants}
-            className="mt-2 max-w-xl text-sm leading-[1.5] text-gray-400 sm:mt-4 sm:text-base sm:leading-8 md:text-lg"
+            className="mt-3 max-w-xl text-[13px] leading-[1.7] text-gray-400 min-[420px]:text-sm sm:mt-4 sm:text-base sm:leading-8 md:text-[17px] lg:text-base xl:text-lg"
           >
             I build modern, responsive and interactive web
             applications using React.js, Node.js and MongoDB.
             Turning ideas into digital experiences.
           </motion.p>
 
-  {/* Buttons */}
-         
-        <motion.div
-        variants={itemVariants}
-        className="mt-6 flex flex-wrap items-center gap-3 sm:mt-8 sm:gap-5"
-        >
-        <motion.a
-            href="#projects"
-            whileHover={{
-            scale: 1.05,
-            boxShadow: "0px 0px 30px rgba(124,58,237,0.5)",
-            }}
-            whileTap={{ scale: 0.95 }}
-            className="group flex items-center gap-2 rounded-full bg-purple-600 px-5 py-3 text-sm font-medium transition-colors hover:bg-purple-500 sm:gap-3 sm:px-8 sm:py-4 sm:text-base"
-        >
-            View My Work
+          {/* Buttons */}
+          <motion.div
+            variants={itemVariants}
+            className="mt-5 flex flex-wrap items-center gap-3 sm:mt-7 sm:gap-5 lg:mt-8"
+          >
+            <motion.a
+              href="#projects"
+              whileHover={{
+                scale: 1.05,
+                boxShadow: "0px 0px 30px rgba(124,58,237,0.5)",
+              }}
+              whileTap={{ scale: 0.95 }}
+              className="group flex items-center gap-2 rounded-full bg-purple-600 px-5 py-3 text-xs font-medium transition-colors hover:bg-purple-500 min-[420px]:text-sm sm:gap-3 sm:px-8 sm:py-4 sm:text-base"
+            >
+              View My Work
 
-            <ArrowUpRight
-            size={18}
-            className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 sm:h-5 sm:w-5"
-            />
-        </motion.a>
+              <ArrowUpRight
+                size={18}
+                className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 sm:h-5 sm:w-5"
+              />
+            </motion.a>
 
-        <motion.a
-            href="#contact"
-            whileHover={{
-            scale: 1.05,
-            borderColor: "rgba(168,85,247,0.8)",
-            }}
-            whileTap={{ scale: 0.95 }}
-            className="flex items-center gap-2 rounded-full border border-white/20 px-5 py-3 text-sm font-medium text-white transition-colors hover:text-purple-300 sm:gap-3 sm:px-8 sm:py-4 sm:text-base"
-        >
-            <Sparkles size={17} className="sm:h-[19px] sm:w-[19px]" />
-            Contact Me
-        </motion.a>
-        </motion.div>
-
+            <motion.a
+              href="#contact"
+              whileHover={{
+                scale: 1.05,
+                borderColor: "rgba(168,85,247,0.8)",
+              }}
+              whileTap={{ scale: 0.95 }}
+              className="flex items-center gap-2 rounded-full border border-white/20 px-5 py-3 text-xs font-medium text-white transition-colors hover:text-purple-300 min-[420px]:text-sm sm:gap-3 sm:px-8 sm:py-4 sm:text-base"
+            >
+              <Sparkles size={17} className="sm:h-[19px] sm:w-[19px]" />
+              Contact Me
+            </motion.a>
+          </motion.div>
 
           {/* Creative label */}
           <motion.p
             variants={itemVariants}
-            className="mt-2.5 text-center text-[9px] uppercase tracking-[2px] text-gray-600 sm:mt-10 sm:text-xs sm:tracking-[3px]"
+            className="mt-4 text-center text-[9px] font-medium uppercase tracking-[2px] text-gray-600 min-[420px]:text-[10px] sm:mt-8 sm:text-xs sm:tracking-[3px] lg:text-left"
           >
             Design · Develop · Create
           </motion.p>
@@ -262,7 +260,7 @@ function Hero() {
         }}
         className="absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-1.5 text-gray-500 sm:bottom-7 sm:gap-2"
       >
-        <span className="text-[8px] uppercase tracking-widest sm:text-xs">
+        <span className="text-[9px] uppercase tracking-widest sm:text-xs">
           Scroll to explore
         </span>
 
