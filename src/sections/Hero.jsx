@@ -185,13 +185,15 @@ function Hero() {
             </h1>
           </motion.div>
 
-          {/* Typing text */}
-          <motion.div
+        
+{/* Typing text */}
+            <motion.div
             variants={itemVariants}
-            className="mt-2 text-base font-medium min-[420px]:text-lg sm:mt-3 sm:text-xl md:text-2xl lg:text-[23px] xl:text-2xl"
-          >
+            className="mt-2 min-w-0 text-[13px] leading-relaxed min-[375px]:text-sm min-[420px]:text-base sm:mt-3 sm:text-xl md:text-2xl lg:text-[23px] xl:text-2xl"
+            >
             <TypingText />
-          </motion.div>
+            </motion.div>
+
 
           {/* Description */}
           <motion.p

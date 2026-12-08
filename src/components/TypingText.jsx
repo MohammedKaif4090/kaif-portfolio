@@ -48,14 +48,10 @@ function TypingText() {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8 }}
-      className="text-4xl md:text-4xl
-      text-gray-400 font-medium mt-1.5 sm:mt-6
-      min-h-[40px] sm:min-h-[48px]"
+    className="mt-1.5 min-h-[28px] w-full text-[20px] font-medium leading-tight text-gray-400 min-[375px]:text-[21px] min-[420px]:text-[22px] sm:mt-6 sm:min-h-[48px] sm:text-2xl md:text-3xl lg:text-[26px] xl:text-3xl"
     >
-      {text}
-      <span className="text-purple-500 animate-pulse">
-        |
-      </span>
+      <span className="break-words">{text}</span>
+      <span className="text-purple-500 animate-pulse">|</span>
     </motion.h2>
   );
 }
